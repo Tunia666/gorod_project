@@ -1,286 +1,326 @@
-:root {
-  --color-ink: #111111;
-  --color-bg: #f4f1ea;
-  --color-lime: #ddf54b;
-  --color-blue: #315cff;
-  --color-accent: #ff5a36;
-  --color-white: #ffffff;
-  --color-muted: #676767;
-  --radius-md: 24px;
-  --radius-full: 999px;
+/* ============ Шрифт Inter (локально) ============
+   Файлы лежат в gorod_project/fonts/, поэтому путь ../fonts/ */
+@font-face {
+  font-family: "Inter";
+  src: local("Inter Regular"), local("Inter-Regular"),
+       url("../fonts/Inter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
+@font-face {
+  font-family: "Inter";
+  src: local("Inter Medium"), local("Inter-Medium"),
+       url("../fonts/Inter-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: local("Inter Bold"), local("Inter-Bold"),
+       url("../fonts/Inter-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============ Переменные ============ */
+:root {
+  --bg: #F4F1EA;          /* color/bg из Figma */
+  --blue: #0A4BD6;
+  --lime: #C9E22B;
+  --red: #E8392A;
+  --orange: #F0562B;
+  --yellow: #E8E46A;
+  --navy: #1A1A2E;
+  --dark: #262626;
+  --text: #1A1A1A;
+  --muted: #7A7A7A;
+  --pad: 48px;
+}
+
+/* ============ Сброс ============ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: #fff;
+  overflow-x: hidden;
+}
+p, h1, h2, h3, ul, address { margin: 0; padding: 0; }
+ul { list-style: none; }
+address { font-style: normal; }
+a { color: inherit; text-decoration: none; }
 
 .page {
-  min-width: 320px;
-  color: var(--color-ink);
-  font-family: Inter, Arial, sans-serif;
-  background: var(--color-bg);
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--bg);
+  overflow: hidden;
 }
 
-/* TODO: подключите Inter локально через @font-face в отдельном fonts.css. */
+/* ============ Focus ============ */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.hero a:focus-visible { outline-color: #fff; }
 
+/* ============ Header ============ */
 .header {
-  min-height: 132px;
-  padding: 36px 48px;
+  height: 120px;
+  padding: 0 var(--pad);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
+  background: var(--bg);
 }
-
-.header__menu {
-  display: flex;
-  gap: 28px;
-}
-
-.header__contacts,
-.footer__contacts {
-  display: flex;
-  flex-direction: column;
-  font-style: normal;
-}
-
-.header__contacts {
-  justify-self: end;
-}
+.nav { display: flex; gap: 28px; font-size: 14px; font-weight: 500; }
+.nav a { padding: 4px 0; border-bottom: 2px solid transparent; transition: border-color .2s; }
+.nav a:hover { border-bottom-color: var(--red); }
 
 .logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  font-weight: 700;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
 }
+.logo__dot { width: 20px; height: 20px; border-radius: 50%; background: var(--red); flex: none; }
 
-.logo__mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--color-blue);
-}
+.contacts { display: flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.5; }
+.contacts a:hover, .footer a:hover { color: var(--red); }
 
-.menu-button {
-  display: none;
-}
+.burger { display: none; }
 
+/* ============ Hero (1200 × 720) ============ */
 .hero {
   position: relative;
-  min-height: 720px;
-  padding: 92px 56px 68px;
+  height: 720px;
+  background: var(--blue);
+  color: #fff;
   overflow: hidden;
-  background: var(--color-lime);
 }
-
 .hero__title {
-  position: relative;
+  position: absolute;
+  top: 80px;
+  left: 56px;
   z-index: 2;
+  font-size: 96px;
+  line-height: 1.3;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.hero__title span { display: block; }
+.hero__title span:nth-child(2) { margin-left: 200px; }
+.hero__title span:nth-child(3) { margin-left: 470px; }
+
+.hero__lime {
+  position: absolute; top: -80px; left: 760px;
+  width: 440px; height: 440px; border-radius: 50%;
+  background: var(--lime);
+}
+.hero__navy {
+  position: absolute; right: 247px; bottom: 112px;
+  width: 104px; height: 104px; border-radius: 50%;
+  background: var(--navy);
+}
+.hero__band {
+  position: absolute; top: 536px; left: 6px; z-index: 1;
+  width: 600px; height: 76px;
+  padding: 0 40px 0 56px;
+  display: flex; align-items: center;
+  background: var(--red);
+  font-size: 16px; font-weight: 500;
+  transform: rotate(9deg);
+  transform-origin: left top;
+}
+.btn {
+  position: absolute; right: 98px; bottom: 66px; z-index: 3;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 52px; padding: 0 32px;
+  border-radius: 26px;
+  background: var(--lime); color: var(--navy);
+  font-size: 15px; font-weight: 700;
+  transition: background .2s, transform .2s;
+}
+.btn:hover { background: #fff; transform: translateY(-2px); }
+
+/* ============ Stories (1200 × 732) ============ */
+.stories {
+  min-height: 732px;
+  padding: 72px var(--pad);
   display: flex;
   flex-direction: column;
-  font-size: clamp(56px, 8vw, 100px);
-  line-height: 1;
-  font-weight: 700;
+  gap: 36px;
 }
+.section-title { font-size: 32px; line-height: 1.3; font-weight: 700; text-transform: uppercase; }
+.section-title--light { color: #fff; }
 
-.hero__title span:nth-child(2) {
-  align-self: center;
-}
-
-.hero__title span:nth-child(3) {
-  align-self: flex-end;
-}
-
-.hero__bottom {
-  position: absolute;
-  z-index: 2;
-  right: 56px;
-  bottom: 68px;
-  left: 56px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.button {
-  display: inline-flex;
-  min-height: 54px;
-  padding: 0 28px;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-full);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.button_primary {
-  color: var(--color-white);
-  background: var(--color-ink);
-}
-
-/* Декоративные элементы hero. Уточните размеры и положение по Figma. */
-.hero__circle,
-.hero__bar,
-.hero__dot {
-  position: absolute;
-  display: block;
-}
-
-.hero__circle {
-  width: 460px;
-  height: 460px;
-  top: -110px;
-  right: -20px;
-  border-radius: 50%;
-  background: var(--color-blue);
-}
-
-.hero__bar {
-  width: 725px;
-  height: 184px;
-  left: -120px;
-  bottom: 18px;
-  border-radius: var(--radius-full);
-  background: var(--color-accent);
-  transform: rotate(-8deg);
-}
-
-.hero__dot {
-  width: 110px;
-  height: 110px;
-  right: 240px;
-  bottom: 110px;
-  border-radius: 50%;
-  background: var(--color-blue);
-}
-
-.stories {
-  padding: 72px 48px;
-}
-
-.section-title {
-  font-size: 44px;
-  line-height: 1.15;
-}
-
-.stories__list {
-  margin-top: 36px;
+.cards {
+  flex: 1;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 48px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
 }
-
-.story-card {
-  min-height: 500px;
+.card {
+  display: flex; flex-direction: column;
+  background: #fff;
+  border: 1px solid #E3DFD5;
+  border-radius: 16px;
   overflow: hidden;
-  border: 1px solid var(--color-ink);
-  border-radius: var(--radius-md);
-  background: var(--color-white);
+  transition: transform .2s, box-shadow .2s;
 }
+.card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0, 0, 0, .12); }
+.card:focus-within { box-shadow: 0 0 0 3px var(--navy); }
 
-.story-card__art {
-  height: 220px;
-  background: var(--color-blue);
+.card__body { flex: 1; display: flex; flex-direction: column; padding: 24px; }
+.card__title { font-size: 18px; line-height: 1.3; font-weight: 700; }
+.card__text { margin-top: 12px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.card__link {
+  margin-top: auto; padding-top: 16px; align-self: flex-start;
+  font-size: 14px; font-weight: 700;
+  transition: color .2s;
 }
+.card__link:hover { color: var(--red); }
 
-.story-card__content {
-  padding: 28px;
-}
+/* Обложки карточек: размеры в процентах, чтобы масштабировались (344 × 216) */
+.art { position: relative; aspect-ratio: 344 / 216; overflow: hidden; }
+.art i { position: absolute; display: block; }
+.art__circle { width: 51%; aspect-ratio: 1; border-radius: 50%; left: 54.5%; top: -16.5%; }
+.art__dot    { width: 12.8%; aspect-ratio: 1; border-radius: 50%; left: 11.6%; top: 16.5%; background: var(--navy); }
+.art__band   { left: -3.5%; top: 74%; width: 64%; height: 18.5%; transform: rotate(9deg); transform-origin: left top; }
 
-.story-card__title {
-  font-size: 24px;
-  line-height: 1.17;
-}
+.art--blue { background: var(--blue); }
+.art--blue .art__circle { background: var(--lime); }
+.art--blue .art__band { background: var(--red); }
 
-.story-card__text {
-  margin-top: 16px;
-  font-size: 16px;
-  line-height: 1.44;
-}
+.art--red { background: var(--orange); }
+.art--red .art__circle { background: #fff; left: 49.5%; top: 18.5%; }
+.art--red .art__band { background: var(--navy); top: 69.5%; width: 75%; }
 
-.story-card__link {
-  display: inline-block;
-  margin-top: 16px;
-  font-size: 14px;
-  font-weight: 600;
-}
+.art--yellow { background: var(--yellow); }
+.art--yellow .art__circle { background: var(--blue); }
+.art--yellow .art__band { background: var(--red); }
 
-/* TODO: реализуйте about и footer по макету. */
+/* ============ About ============ */
 .about {
-  min-height: 480px;
-  padding: 90px 48px;
+  padding: 80px var(--pad);
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 84px;
+  align-items: start;
+  background: var(--dark);
+  color: #fff;
 }
+.about__art {
+  position: relative;
+  width: 300px; aspect-ratio: 1; border-radius: 50%;
+  background: var(--orange);
+  overflow: hidden;
+}
+.about__dot  { position: absolute; width: 18%; aspect-ratio: 1; border-radius: 50%; left: 41%; top: 24%; background: var(--blue); }
+.about__band { position: absolute; left: 9%; top: 40%; width: 82%; height: 18%; background: var(--yellow); transform: rotate(8deg); }
+.about__content { padding-top: 8px; }
+.about__content p { margin-top: 20px; font-size: 16px; line-height: 1.7; color: #E6E6E6; }
 
+/* ============ Footer ============ */
 .footer {
-  min-height: 200px;
-  padding: 48px;
-  color: var(--color-white);
-  background: var(--color-ink);
+  padding: 56px var(--pad);
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 24px;
+  align-items: start;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.footer__col { display: flex; flex-direction: column; }
+.footer p.footer__col { display: block; }
+.social { display: flex; gap: 20px; }
+.social a { display: block; width: 40px; height: 40px; border-radius: 50%; background: var(--navy); transition: background .2s, transform .2s; }
+.social a:hover { background: var(--red); transform: scale(1.12); }
+
+/* ============ Планшет (721–1100 px) ============ */
+@media (max-width: 1100px) {
+  :root { --pad: 32px; }
+
+  .header { height: 96px; }
+
+  .hero { height: 640px; }
+  .hero__title { top: 64px; left: 32px; font-size: 72px; }
+  .hero__title span:nth-child(2) { margin-left: 140px; }
+  .hero__title span:nth-child(3) { margin-left: 320px; }
+  .hero__lime { left: auto; right: -80px; top: -80px; width: 360px; height: 360px; }
+  .hero__navy { right: 140px; bottom: 110px; width: 88px; height: 88px; }
+  .hero__band { top: 440px; left: 0; width: 460px; height: 70px; padding: 0 32px; font-size: 14px; transform: rotate(7deg); }
+  .btn { right: 32px; bottom: 40px; }
+
+  .stories { min-height: 0; padding: 56px var(--pad); gap: 28px; }
+  .cards { gap: 20px; }
+  .card__body { padding: 16px; }
+  .card__title { font-size: 16px; }
+
+  .about { padding: 56px var(--pad); grid-template-columns: 220px minmax(0, 1fr); gap: 40px; }
+  .about__art { width: 220px; }
 }
 
-/* TODO: добавьте :hover и :focus-visible для всех интерактивных элементов. */
+/* ============ Mobile (390 px, работает от 320 px) ============ */
+@media (max-width: 720px) {
+  :root { --pad: 24px; }
 
-@media (max-width: 600px) {
-  /* Контрольная ширина макета — 390 px. Не ограничивайтесь одной шириной:
-     страница должна оставаться работоспособной от 320 px. */
-
-  .header {
-    min-height: 96px;
-    padding: 20px;
-    grid-template-columns: 1fr auto;
+  .header { height: 72px; grid-template-columns: 1fr auto; }
+  .nav, .contacts { display: none; }
+  .logo { font-size: 12px; }
+  .logo__dot { width: 16px; height: 16px; }
+  .burger {
+    display: flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; padding: 0;
+    border: 1px solid #CFCABE; border-radius: 50%;
+    background: transparent; cursor: pointer;
+    transition: background .2s;
+  }
+  .burger:hover { background: #E8E4D9; }
+  .burger__lines {
+    display: block; width: 14px; height: 2px; background: var(--text);
+    box-shadow: 0 -5px 0 var(--text), 0 5px 0 var(--text);
   }
 
-  .header__nav,
-  .header__contacts {
-    display: none;
+  .hero { height: 620px; }
+  .hero__title { top: 72px; left: var(--pad); font-size: 56px; line-height: 1.25; }
+  .hero__title span:nth-child(2),
+  .hero__title span:nth-child(3) { margin-left: 0; }
+  .hero__lime { top: 0; right: -46px; left: auto; width: 220px; height: 220px; }
+  .hero__navy { right: 52px; bottom: 137px; width: 72px; height: 72px; }
+  .hero__band {
+    top: 440px; left: -8px; width: calc(100% + 16px); height: 64px;
+    padding: 0 40px 0 32px;
+    font-size: 12px; line-height: 1.35;
+    transform: rotate(7deg);
   }
+  .btn { right: auto; left: var(--pad); bottom: 32px; height: 44px; padding: 0 24px; font-size: 13px; }
 
-  .menu-button {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    align-items: center;
-    justify-content: center;
-    border: 0;
-    border-radius: 50%;
-    background: var(--color-ink);
-  }
+  .stories { padding: 48px var(--pad); gap: 24px; }
+  .section-title { font-size: 24px; }
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 24px; flex: none; }
+  .card__body { padding: 24px; }
+  .card__title { font-size: 18px; }
 
-  .menu-button span {
-    width: 20px;
-    height: 2px;
-    background: var(--color-white);
-  }
+  .about { padding: 48px var(--pad); grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .about__art { width: 216px; justify-self: center; }
+  .about__content { padding-top: 0; }
+  .about__content p { margin-top: 16px; font-size: 14px; }
 
-  .hero {
-    min-height: 620px;
-    padding: 86px 20px 28px;
-  }
+  .footer { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 40px var(--pad); }
+}
 
-  .hero__title {
-    font-size: 56px;
-  }
-
-  .hero__title span:nth-child(n) {
-    align-self: flex-start;
-  }
-
-  .hero__bottom {
-    right: 20px;
-    bottom: 28px;
-    left: 20px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-  }
-
-  .stories {
-    padding: 40px 20px;
-  }
-
-  .stories__list {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  /* TODO: адаптируйте размеры карточек, about, footer и декор hero по Figma. */
+/* ============ Очень узкие экраны ============ */
+@media (max-width: 360px) {
+  .hero__title { font-size: 48px; }
+  .hero__band { font-size: 11px; padding: 0 24px; }
 }

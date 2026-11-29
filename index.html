@@ -1,112 +1,123 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Город говорит — учебный проект</title>
-    <link rel="stylesheet" href="./styles/global.css" />
-    <link rel="stylesheet" href="./styles/style.css" />
-  </head>
-  <body class="page">
-    <header class="header" id="top">
-      <!-- TODO: сверстайте навигацию для desktop-версии -->
-      <nav class="header__nav" aria-label="Основная навигация">
-        <ul class="header__menu">
-          <li><a class="header__link" href="#top">главная</a></li>
-          <li><a class="header__link" href="#stories">истории</a></li>
-          <li><a class="header__link" href="#about">о проекте</a></li>
-        </ul>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Город говорит с нами</title>
+  <meta name="description" content="Учебный медиапроект о деталях городской среды.">
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <div class="page">
+
+    <header class="header">
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#top">Главная</a>
+        <a href="#stories">Истории</a>
+        <a href="#about">О проекте</a>
       </nav>
 
       <a class="logo" href="#top" aria-label="Город говорит — на главную">
-        <span class="logo__mark" aria-hidden="true"></span>
-        <span class="logo__text">ГОРОД ГОВОРИТ</span>
+        <span class="logo__dot" aria-hidden="true"></span>
+        <span class="logo__text">Город говорит</span>
       </a>
 
-      <address class="header__contacts">
-        <a href="tel:+79000000000">+7 900 000-00-00</a>
-        <a href="mailto:hello@gorod.local">hello@gorod.local</a>
-      </address>
+      <div class="contacts">
+        <a href="tel:+79000000000">+7 (900) 000-00-00</a>
+        <a href="mailto:info@gorod.local">info@gorod.local</a>
+      </div>
 
-      <!-- TODO: на ширине 390 px вместо desktop-навигации показать кнопку меню -->
-      <button class="menu-button" type="button" aria-label="Открыть меню">
-        <span></span><span></span><span></span>
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span class="burger__lines" aria-hidden="true"></span>
       </button>
     </header>
 
-    <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero__decor" aria-hidden="true">
-          <span class="hero__circle"></span>
-          <span class="hero__bar"></span>
-          <span class="hero__dot"></span>
-        </div>
+    <main id="top">
 
+      <section class="hero" aria-labelledby="hero-title">
         <h1 class="hero__title" id="hero-title">
-          <span>ГОРОД</span>
-          <span>ГОВОРИТ</span>
-          <span>С НАМИ</span>
+          <span>Город</span>
+          <span>говорит</span>
+          <span>с нами</span>
         </h1>
 
-        <div class="hero__bottom">
-          <p class="hero__subtitle">
-            Маршруты по местам, которые легко пройти мимо
-          </p>
-          <a class="button button_primary" href="#stories">Открыть маршрут</a>
+        <div class="hero__lime" aria-hidden="true"></div>
+        <div class="hero__navy" aria-hidden="true"></div>
+
+        <div class="hero__band">
+          <p>Маршруты по местам, которые легко пройти пешком</p>
         </div>
+
+        <a class="btn" href="#stories">Открыть маршрут</a>
       </section>
 
       <section class="stories" id="stories" aria-labelledby="stories-title">
-        <h2 class="section-title" id="stories-title">ИСТОРИИ</h2>
+        <h2 class="section-title" id="stories-title">Истории</h2>
 
-        <ul class="stories__list">
-          <li class="stories__item">
-            <article class="story-card">
-              <div
-                class="story-card__art story-card__art_type_mosaic"
-                aria-hidden="true"
-              >
-                <!-- TODO: экспортируйте соответствующую иллюстрацию из Figma или воспроизведите её средствами CSS -->
-              </div>
-              <div class="story-card__content">
-                <h3 class="story-card__title">Тихий двор с мозаикой</h3>
-                <p class="story-card__text">
-                  Во дворе обычного дома сохранилась авторская мозаика 1970-х.
-                  Найдите её и разберите, как цвет меняет ощущение пространства.
-                </p>
-                <a class="story-card__link" href="#0">читать историю →</a>
-              </div>
-            </article>
-          </li>
+        <div class="cards">
 
-          <!-- TODO: создайте ещё две карточки по макету Figma.
-               2. «Станция без поездов»
-               3. «Дом, который помнит вывески» -->
-        </ul>
-      </section>
+          <article class="card">
+            <div class="art art--blue" aria-hidden="true">
+              <i class="art__circle"></i><i class="art__dot"></i><i class="art__band"></i>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Тихий двор с мозаикой</h3>
+              <p class="card__text">Во дворе обычного дома сохранилась мозаика 1970-х. Читаем её как рассказ о людях, которые здесь жили, и о том, как менялся район.</p>
+              <a class="card__link" href="#stories">Читать историю →</a>
+            </div>
+          </article>
 
-      <!-- TODO: сверстайте секцию #about по макету -->
-      <section class="about" id="about" aria-labelledby="about-title">
-        <div class="about__badge" aria-hidden="true"></div>
-        <div class="about__content">
-          <h2 class="section-title" id="about-title">О ПРОЕКТЕ</h2>
-          <p class="about__text">
-            «Город говорит» — учебный медиапроект о деталях городской среды. Он
-            предлагает смотреть на привычные улицы как на набор историй:
-            замечать типографику, архитектуру, следы прошлого и новые сценарии
-            использования пространства.
-          </p>
+          <article class="card">
+            <div class="art art--red" aria-hidden="true">
+              <i class="art__circle"></i><i class="art__dot"></i><i class="art__band"></i>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Станция без поездов</h3>
+              <p class="card__text">Бывшая железнодорожная платформа стала местом встреч. История о том, как пустое пространство находит новую жизнь.</p>
+              <a class="card__link" href="#stories">Читать историю →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="art art--yellow" aria-hidden="true">
+              <i class="art__circle"></i><i class="art__dot"></i><i class="art__band"></i>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Дом, который помнит вывески</h3>
+              <p class="card__text">На фасаде проступают старые надписи. Разбираем шрифты, краски и слова, которые когда-то были частью улицы.</p>
+              <a class="card__link" href="#stories">Читать историю →</a>
+            </div>
+          </article>
+
         </div>
       </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="about__art" aria-hidden="true">
+          <i class="about__dot"></i><i class="about__band"></i>
+        </div>
+        <div class="about__content">
+          <h2 class="section-title section-title--light" id="about-title">О проекте</h2>
+          <p>«Город говорит» — учебный медиапроект о деталях городской среды. Он предлагает смотреть на привычные улицы как на набор историй: замечать типографику, архитектуру, следы прошлого и новые сценарии использования пространства. Макет специально построен так, чтобы его можно было сверстать без сложного JavaScript, но с полноценной адаптивностью.</p>
+        </div>
+      </section>
+
     </main>
 
-    <!-- TODO: закончите footer по макету: контакты, меню, VK/TG/YT -->
     <footer class="footer">
-      <address class="footer__contacts">
-        <a href="tel:+79000000000">+7 900 000-00-00</a>
-        <a href="mailto:hello@gorod.local">hello@gorod.local</a>
-        <p>Москва, учебный маршрут</p>
+      <address class="footer__col">
+        <a href="tel:+79000000000">+7 (900) 000-00-00</a>
+        <a href="mailto:info@gorod.local">info@gorod.local</a>
+        <span>© 2026 Город говорит</span>
       </address>
+      <p class="footer__col">Учебный проект<br>Вёрстка по макету Figma</p>
+      <ul class="social" aria-label="Социальные сети">
+        <li><a href="#" aria-label="Telegram"></a></li>
+        <li><a href="#" aria-label="VK"></a></li>
+        <li><a href="#" aria-label="YouTube"></a></li>
+      </ul>
     </footer>
-  </body>
+
+  </div>
+</body>
 </html>
